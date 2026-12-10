@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The hause pizza – Hamburguesas, perros, pizza y lasaña en Bogotá</title>
+<meta name="description" content="Hamburguesas, perros, pizza y lasaña hechos al momento en Tabora, Bogotá. Abierto de miércoles a domingo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#C8102E;
+  --red-dark:#8E0B20;
+  --yellow:#FFC72C;
+  --yellow-soft:#FFF4CC;
+  --white:#FFFFFF;
+  --ink:#3A0A0E;
+  --muted:#6B4A4D;
+  --radius:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0;background:var(--white);color:var(--ink);
+  font-family:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:17px;line-height:1.6;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+h1,h2,h3{font-family:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;margin:0;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* Botones */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;
+  font-size:1rem;border:3px solid transparent;transition:transform .15s ease, background .15s ease;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-amarillo{background:var(--yellow);color:var(--red-dark);border-color:var(--yellow)}
+.btn-amarillo:hover{background:#FFD65C}
+.btn-borde{background:transparent;color:var(--white);border-color:var(--white)}
+.btn-borde:hover{background:var(--white);color:var(--red)}
+.btn-rojo{background:var(--red);color:var(--white);border-color:var(--red)}
+.btn-rojo:hover{background:var(--red-dark)}
+
+/* Encabezado */
+.top{
+  position:sticky;top:0;z-index:20;background:var(--red);color:var(--white);
+  padding-top:env(safe-area-inset-top,0px);
+  box-shadow:0 2px 0 var(--yellow);
+}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{
+  font-family:"Bricolage Grotesque","Arial Black",sans-serif;font-weight:800;font-size:1.35rem;
+  text-decoration:none;color:var(--yellow);display:flex;align-items:center;gap:10px;
+}
+.logo svg{width:30px;height:30px;flex:none}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-weight:600}
+nav a{text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--yellow)}
+.top .btn{padding:10px 20px;font-size:.95rem}
+
+/* Portada */
+.hero{background:var(--red);color:var(--white);overflow:hidden}
+.hero .wrap{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;
+  padding-top:56px;padding-bottom:72px;
+}
+.hero h1{font-size:clamp(2.8rem,8vw,5.6rem);font-weight:800;letter-spacing:-.025em}
+.hero p{font-size:1.2rem;max-width:34ch;margin:22px 0 0;color:#FFE9EC}
+.horario-chip{
+  display:inline-block;margin-top:24px;background:var(--yellow);color:var(--red-dark);
+  font-weight:700;padding:9px 18px;border-radius:999px;font-size:.98rem;
+}
+.hero .acciones{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.pizza-wrap{display:flex;justify-content:center}
+.pizza{width:min(100%,400px);height:auto;filter:drop-shadow(0 18px 0 rgba(0,0,0,.16));animation:entra 1.1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes entra{from{transform:rotate(-70deg) scale(.7);opacity:0}to{transform:none;opacity:1}}
+.franja{height:14px;background:var(--yellow)}
+
+/* Secciones */
+section{padding:76px 0}
+h2{font-size:clamp(2rem,5.5vw,3.2rem);font-weight:800;letter-spacing:-.02em;color:var(--red)}
+.intro{color:var(--muted);max-width:52ch;margin:12px 0 0}
+
+/* Carta */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 8px}
+.chips a{
+  text-decoration:none;font-weight:700;padding:9px 20px;border-radius:999px;
+  background:var(--yellow-soft);color:var(--red-dark);border:2px solid var(--yellow);
+}
+.chips a:hover{background:var(--yellow)}
+.categoria{margin-top:48px}
+.categoria h3{
+  font-size:1.9rem;color:var(--ink);display:flex;align-items:center;gap:14px;margin-bottom:6px;
+}
+.categoria h3::before{content:"";width:14px;height:34px;background:var(--yellow);border-radius:4px;box-shadow:6px 0 0 var(--red)}
+.categoria h3 span{margin-left:8px}
+.lista{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+.lista li{padding:20px 0;border-bottom:2px solid var(--yellow-soft)}
+.fila{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.fila strong{font-family:"Bricolage Grotesque",sans-serif;font-size:1.2rem;font-weight:700}
+.precio{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.2rem;color:var(--red);white-space:nowrap}
+.lista p{margin:4px 0 0;color:var(--muted);font-size:.98rem;max-width:44ch}
+
+/* Promos */
+.promos-sec{background:var(--yellow)}
+.promos-sec h2{color:var(--red-dark)}
+.promos{display:grid;grid-template-columns:minmax(0,420px);gap:22px;margin-top:34px}
+.promo{background:var(--white);border-radius:var(--radius);padding:30px;border-top:10px solid var(--red)}
+.promo h3{font-size:1.6rem;color:var(--red);margin-bottom:10px}
+.promo p{margin:0}
+.promo .valor{display:block;margin-top:16px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.7rem;color:var(--ink)}
+
+/* Cómo pedir */
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:34px}
+.paso{background:var(--yellow-soft);border-radius:var(--radius);padding:26px}
+.paso h3{font-size:1.25rem;color:var(--red);margin-bottom:8px}
+.paso p{margin:0}
+
+/* Contacto */
+.contacto{background:var(--red);color:var(--white)}
+.contacto h2{color:var(--white)}
+.datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:26px;margin-top:34px}
+.datos h3{font-size:1.1rem;color:var(--yellow);margin-bottom:6px}
+.datos p{margin:0}
+.contacto .btn{margin-top:38px}
+
+footer{background:var(--red-dark);color:#FFD9DE;padding:26px 0;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer p{margin:0}
+
+/* Celular */
+@media (max-width:820px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:40px;padding-bottom:56px}
+  .pizza-wrap{order:-1}
+  .pizza{width:min(70%,280px)}
+  .lista{grid-template-columns:1fr}
+  nav{display:none}
+  section{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .pizza{animation:none}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#FFC72C"/><circle cx="20" cy="20" r="12" fill="#C8102E"/><circle cx="15" cy="16" r="3" fill="#FFC72C"/><circle cx="25" cy="22" r="3" fill="#FFC72C"/><circle cx="17" cy="26" r="2.4" fill="#FFC72C"/></svg>
+      The hause pizza
+    </a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#carta">Carta</a></li>
+        <li><a href="#promos">Promos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-amarillo" href="https://wa.me/573000000000?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>La casa de la pizza</h1>
+        <p>Hamburguesas, perros, pizza y lasaña hechos al momento en Tabora, Bogotá.</p>
+        <span class="horario-chip">Abierto de miércoles a domingo, 6:00 p. m. a 11:00 p. m.</span>
+        <div class="acciones">
+          <a class="btn btn-amarillo" href="https://wa.me/573000000000?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          <a class="btn btn-borde" href="#carta">Ver la carta</a>
+        </div>
+      </div>
+      <div class="pizza-wrap">
+        <svg class="pizza" viewBox="0 0 300 300" role="img" aria-label="Ilustración de una pizza de pepperoni">
+          <circle cx="150" cy="150" r="140" fill="#F0A81A"/>
+          <circle cx="150" cy="150" r="122" fill="#FFC72C"/>
+          <circle cx="150" cy="150" r="108" fill="#FFD65C"/>
+          <g fill="#C8102E">
+            <circle cx="110" cy="100" r="22"/>
+            <circle cx="190" cy="108" r="22"/>
+            <circle cx="150" cy="160" r="22"/>
+            <circle cx="92" cy="170" r="20"/>
+            <circle cx="208" cy="178" r="20"/>
+            <circle cx="150" cy="82" r="16"/>
+            <circle cx="150" cy="224" r="16"/>
+          </g>
+          <g fill="#8E0B20" opacity=".35">
+            <circle cx="104" cy="94" r="5"/>
+            <circle cx="184" cy="102" r="5"/>
+            <circle cx="144" cy="154" r="5"/>
+          </g>
+          <g stroke="#F0A81A" stroke-width="4" stroke-linecap="round">
+            <line x1="150" y1="42" x2="150" y2="258"/>
+            <line x1="42" y1="150" x2="258" y2="150"/>
+            <line x1="74" y1="74" x2="226" y2="226"/>
+            <line x1="226" y1="74" x2="74" y2="226"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="franja"></div>
+
+  <section id="carta">
+    <div class="wrap">
+      <h2>La carta</h2>
+      <p class="intro">Todo se prepara cuando haces el pedido. Escoge tu favorito.</p>
+
+      <nav class="chips" aria-label="Categorías de la carta">
+        <a href="#hamburguesas">Hamburguesas</a>
+        <a href="#perros">Perros</a>
+        <a href="#pizza">Pizza</a>
+        <a href="#lasana">Lasaña</a>
+      </nav>
+
+      <div class="categoria" id="hamburguesas">
+        <h3>Hamburguesas</h3>
+        <ul class="lista">
+          <li><div class="fila"><strong>Clásica</strong><span class="precio">$18.900</span></div><p>Carne de res, queso, lechuga, tomate y salsa de la casa.</p></li>
+          <li><div class="fila"><strong>Criolla</strong><span class="precio">$20.900</span></div><p>Carne de res, queso, tocineta, huevo frito y salsa de piña.</p></li>
+          <li><div class="fila"><strong>Doble carne</strong><span class="precio">$24.500</span></div><p>Dos carnes, doble queso y cebolla caramelizada.</p></li>
+          <li><div class="fila"><strong>De pollo crocante</strong><span class="precio">$19.500</span></div><p>Pechuga apanada, queso, lechuga y mayonesa de ajo.</p></li>
+        </ul>
+      </div>
+
+      <div class="categoria" id="perros">
+        <h3>Perros</h3>
+        <ul class="lista">
+          <li><div class="fila"><strong>Perro sencillo</strong><span class="precio">$12.900</span></div><p>Salchicha, queso, papa criolla triturada y salsas.</p></li>
+          <li><div class="fila"><strong>Perro especial</strong><span class="precio">$15.900</span></div><p>Salchicha, queso fundido, tocineta y salsa rosada.</p></li>
+          <li><div class="fila"><strong>Perro ranchero</strong><span class="precio">$17.500</span></div><p>Salchicha, maíz tierno, pollo desmechado y queso.</p></li>
+        </ul>
+      </div>
+
+      <div class="categoria" id="pizza">
+        <h3>Pizza</h3>
+        <ul class="lista">
+          <li><div class="fila"><strong>Margarita personal</strong><span class="precio">$16.900</span></div><p>Salsa de tomate, mozzarella y albahaca.</p></li>
+          <li><div class="fila"><strong>Pepperoni mediana</strong><span class="precio">$32.900</span></div><p>Mozzarella y pepperoni sobre salsa de tomate.</p></li>
+          <li><div class="fila"><strong>Hawaiana mediana</strong><span class="precio">$34.900</span></div><p>Jamón, piña y mozzarella.</p></li>
+          <li><div class="fila"><strong>Mixta familiar</strong><span class="precio">$54.900</span></div><p>Jamón, pollo, champiñones y pepperoni. Para compartir.</p></li>
+        </ul>
+      </div>
+
+      <div class="categoria" id="lasana">
+        <h3>Lasaña</h3>
+        <ul class="lista">
+          <li><div class="fila"><strong>Lasaña de carne</strong><span class="precio">$19.900</span></div><p>Carne molida, salsa boloñesa, bechamel y queso gratinado.</p></li>
+          <li><div class="fila"><strong>Lasaña de pollo</strong><span class="precio">$19.900</span></div><p>Pollo con champiñones, bechamel y queso gratinado.</p></li>
+          <li><div class="fila"><strong>Lasaña mixta</strong><span class="precio">$21.900</span></div><p>Carne y pollo con doble capa de queso.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="promos-sec" id="promos">
+    <div class="wrap">
+      <h2>Promo</h2>
+      <div class="promos">
+        <div class="promo">
+          <h3>Combo hamburguesa</h3>
+          <p>Hamburguesa con papas y Coca-Cola.</p>
+          <span class="valor">$24.900</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-pedir">
+    <div class="wrap">
+      <h2>Cómo pedir</h2>
+      <div class="pasos">
+        <div class="paso"><h3>Escríbenos</h3><p>Toca el botón de WhatsApp y dinos qué quieres.</p></div>
+        <div class="paso"><h3>Confirma tu dirección</h3><p>Te decimos el valor total y el tiempo de entrega.</p></div>
+        <div class="paso"><h3>Recibe o recoge</h3><p>Te lo llevamos o pasas por el local en Tabora.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="wrap">
+      <h2>Ven por una</h2>
+      <div class="datos">
+        <div><h3>Dirección</h3><p>Carrera 70 #44-20, Tabora, Bogotá</p></div>
+        <div><h3>Horario</h3><p>Miércoles a domingo, 6:00 p. m. a 11:00 p. m.</p></div>
+        <div><h3>Teléfono</h3><p>(601) 555 0142</p></div>
+        <div><h3>Redes</h3><p>@thehausepizza en Instagram y TikTok</p></div>
+      </div>
+      <a class="btn btn-amarillo" href="https://wa.me/573000000000?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 The hause pizza</p>
+    <p>Bogotá, Colombia</p>
+  </div>
+</footer>
+
+</body>
+</html>
