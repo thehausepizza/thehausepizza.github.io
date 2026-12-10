@@ -9,35 +9,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --red:#C8102E;
-  --red-dark:#8E0B20;
-  --yellow:#FFC72C;
-  --yellow-soft:#FFF4CC;
-  --white:#FFFFFF;
-  --ink:#3A0A0E;
-  --muted:#6B4A4D;
-  --radius:14px;
-}
+:root{--red:#C8102E;--red-dark:#8E0B20;--yellow:#FFC72C;--yellow-soft:#FFF4CC;--white:#FFFFFF;--ink:#3A0A0E;--muted:#6B4A4D;--radius:14px}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{
-  margin:0;background:var(--white);color:var(--ink);
-  font-family:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  font-size:17px;line-height:1.6;
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
+body{margin:0;background:var(--white);color:var(--ink);font-family:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.6;padding-bottom:env(safe-area-inset-bottom,0px)}
 h1,h2,h3{font-family:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;margin:0;line-height:1.05}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-
-/* Botones */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;
-  font-size:1rem;border:3px solid transparent;transition:transform .15s ease, background .15s ease;
-}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;border:3px solid transparent;transition:transform .15s ease,background .15s ease}
 .btn:hover{transform:translateY(-2px)}
 .btn-amarillo{background:var(--yellow);color:var(--red-dark);border-color:var(--yellow)}
 .btn-amarillo:hover{background:#FFD65C}
@@ -45,68 +25,39 @@ a{color:inherit}
 .btn-borde:hover{background:var(--white);color:var(--red)}
 .btn-rojo{background:var(--red);color:var(--white);border-color:var(--red)}
 .btn-rojo:hover{background:var(--red-dark)}
-
-/* Encabezado */
-.top{
-  position:sticky;top:0;z-index:20;background:var(--red);color:var(--white);
-  padding-top:env(safe-area-inset-top,0px);
-  box-shadow:0 2px 0 var(--yellow);
-}
+.top{position:sticky;top:0;z-index:20;background:var(--red);color:var(--white);padding-top:env(safe-area-inset-top,0px);box-shadow:0 2px 0 var(--yellow)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.logo{
-  font-family:"Bricolage Grotesque","Arial Black",sans-serif;font-weight:800;font-size:1.35rem;
-  text-decoration:none;color:var(--yellow);display:flex;align-items:center;gap:10px;
-}
+.logo{font-family:"Bricolage Grotesque","Arial Black",sans-serif;font-weight:800;font-size:1.35rem;text-decoration:none;color:var(--yellow);display:flex;align-items:center;gap:10px}
 .logo svg{width:30px;height:30px;flex:none}
 nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-weight:600}
 nav a{text-decoration:none;padding:6px 0;border-bottom:3px solid transparent}
 nav a:hover{border-color:var(--yellow)}
 .top .btn{padding:10px 20px;font-size:.95rem}
-
-/* Portada */
 .hero{background:var(--red);color:var(--white);overflow:hidden}
-.hero .wrap{
-  display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;
-  padding-top:56px;padding-bottom:72px;
-}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:56px;padding-bottom:72px}
 .hero h1{font-size:clamp(2.8rem,8vw,5.6rem);font-weight:800;letter-spacing:-.025em}
 .hero p{font-size:1.2rem;max-width:34ch;margin:22px 0 0;color:#FFE9EC}
-.horario-chip{
-  display:inline-block;margin-top:24px;background:var(--yellow);color:var(--red-dark);
-  font-weight:700;padding:9px 18px;border-radius:999px;font-size:.98rem;
-}
+.horario-chip{display:inline-block;margin-top:24px;background:var(--yellow);color:var(--red-dark);font-weight:700;padding:9px 18px;border-radius:999px;font-size:.98rem}
 .hero .acciones{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
 .pizza-wrap{display:flex;justify-content:center}
 .pizza{width:min(100%,400px);height:auto;filter:drop-shadow(0 18px 0 rgba(0,0,0,.16));animation:entra 3s cubic-bezier(.2,.8,.2,1) both}
 @keyframes entra{from{transform:rotate(-360deg)scale(.7);opacity:0}to{transform:none;opacity:1}}
 .franja{height:14px;background:var(--yellow)}
-
-/* Secciones */
 section{padding:76px 0}
 h2{font-size:clamp(2rem,5.5vw,3.2rem);font-weight:800;letter-spacing:-.02em;color:var(--red)}
 .intro{color:var(--muted);max-width:52ch;margin:12px 0 0}
-
-/* Carta */
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 8px}
-.chips a{
-  text-decoration:none;font-weight:700;padding:9px 20px;border-radius:999px;
-  background:var(--yellow-soft);color:var(--red-dark);border:2px solid var(--yellow);
-}
+.chips a{text-decoration:none;font-weight:700;padding:9px 20px;border-radius:999px;background:var(--yellow-soft);color:var(--red-dark);border:2px solid var(--yellow)}
 .chips a:hover{background:var(--yellow)}
 .categoria{margin-top:48px}
-.categoria h3{
-  font-size:1.9rem;color:var(--ink);display:flex;align-items:center;gap:14px;margin-bottom:6px;
-}
+.categoria h3{font-size:1.9rem;color:var(--ink);display:flex;align-items:center;gap:14px;margin-bottom:6px}
 .categoria h3::before{content:"";width:14px;height:34px;background:var(--yellow);border-radius:4px;box-shadow:6px 0 0 var(--red)}
-.categoria h3 span{margin-left:8px}
 .lista{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
 .lista li{padding:20px 0;border-bottom:2px solid var(--yellow-soft)}
 .fila{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .fila strong{font-family:"Bricolage Grotesque",sans-serif;font-size:1.2rem;font-weight:700}
 .precio{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.2rem;color:var(--red);white-space:nowrap}
 .lista p{margin:4px 0 0;color:var(--muted);font-size:.98rem;max-width:44ch}
-
-/* Promos */
 .promos-sec{background:var(--yellow)}
 .promos-sec h2{color:var(--red-dark)}
 .promos{display:grid;grid-template-columns:minmax(0,420px);gap:22px;margin-top:34px}
@@ -114,361 +65,197 @@ h2{font-size:clamp(2rem,5.5vw,3.2rem);font-weight:800;letter-spacing:-.02em;colo
 .promo h3{font-size:1.6rem;color:var(--red);margin-bottom:10px}
 .promo p{margin:0}
 .promo .valor{display:block;margin-top:16px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.7rem;color:var(--ink)}
-
-/* Cómo pedir */
 .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin-top:34px}
 .paso{background:var(--yellow-soft);border-radius:var(--radius);padding:26px}
 .paso h3{font-size:1.25rem;color:var(--red);margin-bottom:8px}
 .paso p{margin:0}
-
-/* Contacto */
 .contacto{background:var(--red);color:var(--white)}
 .contacto h2{color:var(--white)}
 .datos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:26px;margin-top:34px}
 .datos h3{font-size:1.1rem;color:var(--yellow);margin-bottom:6px}
 .datos p{margin:0}
 .contacto .btn{margin-top:38px}
-
 footer{background:var(--red-dark);color:#FFD9DE;padding:26px 0;font-size:.95rem}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer p{margin:0}
-
-/* Celular */
-@media (max-width:820px){
-  .hero .wrap{grid-template-columns:1fr;padding-top:40px;padding-bottom:56px}
-  .pizza-wrap{order:-1}
-  .pizza{width:min(70%,280px)}
-  .lista{grid-template-columns:1fr}
-  .top nav{display:none}
-  section{padding:56px 0}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .pizza{animation:none}
-  .btn{transition:none}
-}
-
-/* Carta conectada a Firebase */
-.carta-aviso{
-  margin:24px 0 8px;
-  padding:15px 18px;
-  border-left:6px solid var(--yellow);
-  border-radius:12px;
-  background:var(--yellow-soft);
-  color:var(--red-dark);
-  font-weight:700;
-}
-.carta-cargando,.carta-error,.categoria-vacia{
-  color:var(--muted);
-  padding:18px 0;
-}
-.producto-foto{
-  display:block;
-  width:min(100%,180px);
-  height:125px;
-  margin-top:12px;
-  border-radius:12px;
-  object-fit:cover;
-}
-.producto-estado{
-  display:inline-block;
-  margin-top:10px;
-  padding:5px 11px;
-  border-radius:999px;
-  background:var(--yellow-soft);
-  color:var(--red-dark);
-  font-size:.88rem;
-  font-weight:700;
-}
-
+.carta-aviso{margin:24px 0 8px;padding:15px 18px;border-left:6px solid var(--yellow);border-radius:12px;background:var(--yellow-soft);color:var(--red-dark);font-weight:700}
+.carta-cargando,.carta-error,.categoria-vacia{color:var(--muted);padding:18px 0}
+.producto-foto{display:block;width:min(100%,180px);height:125px;margin-top:12px;border-radius:12px;object-fit:cover}
+.producto-estado{display:inline-block;margin-top:10px;padding:5px 11px;border-radius:999px;background:var(--yellow-soft);color:var(--red-dark);font-size:.88rem;font-weight:700}
+.controles-cantidad{display:flex;align-items:center;gap:10px;margin-top:14px}
+.cantidad-btn{width:38px;height:38px;border:0;border-radius:50%;background:var(--yellow);color:var(--red-dark);font-size:1.35rem;font-weight:800;cursor:pointer}
+.cantidad-numero{min-width:20px;text-align:center;font-weight:800}
+.agregar-btn{border:0;border-radius:999px;padding:9px 17px;background:var(--red);color:white;font:700 .95rem "Figtree",sans-serif;cursor:pointer}
+.agregar-btn:disabled{background:#aaa;cursor:not-allowed}
+.pedido-panel{margin:38px 0 0;padding:24px;background:var(--yellow-soft);border:2px solid var(--yellow);border-radius:16px}
+.pedido-panel[hidden]{display:none}
+.pedido-panel h3{font-size:1.6rem;color:var(--red);margin-bottom:14px}
+.pedido-linea{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #eadb9e}
+.pedido-total{display:flex;justify-content:space-between;gap:12px;margin:16px 0;font-size:1.2rem;font-weight:800}
+.pedido-acciones{display:flex;flex-wrap:wrap;gap:10px}
+.pedido-acciones button{cursor:pointer}
+.btn-limpiar{border:2px solid var(--red);border-radius:999px;background:transparent;color:var(--red);padding:12px 18px;font-weight:700}
+.pedido-ayuda{font-size:.92rem;color:var(--muted);margin:10px 0 0}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:40px;padding-bottom:56px}.pizza-wrap{order:-1}.pizza{width:min(70%,280px)}.lista{grid-template-columns:1fr}.top nav{display:none}section{padding:56px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pizza{animation:none}.btn{transition:none}}
 </style>
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="#inicio">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#FFC72C"/><circle cx="20" cy="20" r="12" fill="#C8102E"/><circle cx="15" cy="16" r="3" fill="#FFC72C"/><circle cx="25" cy="22" r="3" fill="#FFC72C"/><circle cx="17" cy="26" r="2.4" fill="#FFC72C"/></svg>
-      The hause pizza
-    </a>
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="#carta">Carta</a></li>
-        <li><a href="#promos">Promos</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
-    </nav>
-    <a class="btn btn-amarillo" href="https://wa.me/573204184369?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-  </div>
-</header>
-
+<header class="top"><div class="wrap">
+<a class="logo" href="#inicio"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#FFC72C"/><circle cx="20" cy="20" r="12" fill="#C8102E"/><circle cx="15" cy="16" r="3" fill="#FFC72C"/><circle cx="25" cy="22" r="3" fill="#FFC72C"/><circle cx="17" cy="26" r="2.4" fill="#FFC72C"/></svg>The hause pizza</a>
+<nav aria-label="Principal"><ul><li><a href="#carta">Carta</a></li><li><a href="#promos">Promos</a></li><li><a href="#contacto">Contacto</a></li></ul></nav>
+<a class="btn btn-amarillo" href="#carta">Armar mi pedido</a>
+</div></header>
 <main id="inicio">
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <h1>La casa de la pizza</h1>
-        <p>Hamburguesas, perros, pizza y lasaña hechos al momento en la granja, Bogotá.</p>
-        <span class="horario-chip">Abierto de miércoles a domingo, 6:30 p. m. a 11:00 p. m.</span>
-        <div class="acciones">
-          <a class="btn btn-amarillo" href="https://wa.me/573204184369?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-          <a class="btn btn-borde" href="#carta">Ver la carta</a>
-        </div>
-      </div>
-      <div class="pizza-wrap">
-        <svg class="pizza" viewBox="0 0 300 300" role="img" aria-label="Ilustración de una pizza de pepperoni">
-          <circle cx="150" cy="150" r="140" fill="#F0A81A"/>
-          <circle cx="150" cy="150" r="122" fill="#FFC72C"/>
-          <circle cx="150" cy="150" r="108" fill="#FFD65C"/>
-          <g fill="#C8102E">
-            <circle cx="110" cy="100" r="22"/>
-            <circle cx="190" cy="108" r="22"/>
-            <circle cx="150" cy="160" r="22"/>
-            <circle cx="92" cy="170" r="20"/>
-            <circle cx="208" cy="178" r="20"/>
-            <circle cx="150" cy="82" r="16"/>
-            <circle cx="150" cy="224" r="16"/>
-          </g>
-          <g fill="#8E0B20" opacity=".35">
-            <circle cx="104" cy="94" r="5"/>
-            <circle cx="184" cy="102" r="5"/>
-            <circle cx="144" cy="154" r="5"/>
-          </g>
-          <g stroke="#F0A81A" stroke-width="4" stroke-linecap="round">
-            <line x1="150" y1="42" x2="150" y2="258"/>
-            <line x1="42" y1="150" x2="258" y2="150"/>
-            <line x1="74" y1="74" x2="226" y2="226"/>
-            <line x1="226" y1="74" x2="74" y2="226"/>
-          </g>
-        </svg>
-      </div>
-    </div>
-  </div>
-  <div class="franja"></div>
-
-  <section id="carta">
-    <div class="wrap">
-      <h2>La carta</h2>
-      <p class="intro">Todo se prepara cuando haces el pedido. Escoge tu favorito.</p>
-
-      <div id="carta-aviso" class="carta-aviso" hidden role="status" aria-live="polite"></div>
-      <nav class="chips" id="carta-categorias" aria-label="Categorías de la carta"></nav>
-      <div id="carta-productos" aria-live="polite">
-        <p class="carta-cargando">Cargando nuestra carta...</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="promos-sec" id="promos">
-    <div class="wrap">
-      <h2>Promo</h2>
-      <div class="promos">
-        <div class="promo">
-          <h3>Combo hamburguesa</h3>
-          <p>Hamburguesa con papas y Coca-Cola.</p>
-          <span class="valor">$24.900</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="como-pedir">
-    <div class="wrap">
-      <h2>Cómo pedir</h2>
-      <div class="pasos">
-        <div class="paso"><h3>Escríbenos</h3><p>Toca el botón de WhatsApp y dinos qué quieres.</p></div>
-        <div class="paso"><h3>Confirma tu dirección</h3><p>Te decimos el valor total y el tiempo de entrega.</p></div>
-        <div class="paso"><h3>Recibe o recoge</h3><p>Te lo llevamos o pasas por el local en la granja.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="contacto" id="contacto">
-    <div class="wrap">
-      <h2>Ven por una</h2>
-      <div class="datos">
-        <div><h3>Dirección</h3><p>Cl.75#78-76, La granja, Bogotá</p></div>
-        <div><h3>Horario</h3><p>Miércoles a domingo, 6:30 p. m. a 11:00 p. m.</p></div>
-        <div><h3>Teléfono</h3><p> 320 4184369 </p></div>
-        <div><h3>Redes</h3><p>@thehausepizza en Instagram y TikTok</p></div>
-      </div>
-      <a class="btn btn-amarillo" href="https://wa.me/573204184369?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-    </div>
-  </section>
+<div class="hero"><div class="wrap"><div>
+<h1>La casa de la pizza</h1><p>Hamburguesas, perros, pizza y lasaña hechos al momento en la granja, Bogotá.</p>
+<span class="horario-chip">Abierto de miércoles a domingo, 6:30 p. m. a 11:00 p. m.</span>
+<div class="acciones"><a class="btn btn-amarillo" href="#carta">Armar mi pedido</a><a class="btn btn-borde" href="#carta">Ver la carta</a></div>
+</div><div class="pizza-wrap"><svg class="pizza" viewBox="0 0 300 300" role="img" aria-label="Ilustración de una pizza de pepperoni">
+<circle cx="150" cy="150" r="140" fill="#F0A81A"/><circle cx="150" cy="150" r="122" fill="#FFC72C"/><circle cx="150" cy="150" r="108" fill="#FFD65C"/>
+<g fill="#C8102E"><circle cx="110" cy="100" r="22"/><circle cx="190" cy="108" r="22"/><circle cx="150" cy="160" r="22"/><circle cx="92" cy="170" r="20"/><circle cx="208" cy="178" r="20"/><circle cx="150" cy="82" r="16"/><circle cx="150" cy="224" r="16"/></g>
+<g fill="#8E0B20" opacity=".35"><circle cx="104" cy="94" r="5"/><circle cx="184" cy="102" r="5"/><circle cx="144" cy="154" r="5"/></g>
+<g stroke="#F0A81A" stroke-width="4" stroke-linecap="round"><line x1="150" y1="42" x2="150" y2="258"/><line x1="42" y1="150" x2="258" y2="150"/><line x1="74" y1="74" x2="226" y2="226"/><line x1="226" y1="74" x2="74" y2="226"/></g></svg></div></div></div>
+<div class="franja"></div>
+<section id="carta"><div class="wrap">
+<h2>La carta</h2><p class="intro">Elige tus productos, ajusta las cantidades y envía tu pedido por WhatsApp.</p>
+<div id="carta-aviso" class="carta-aviso" hidden role="status" aria-live="polite"></div>
+<nav class="chips" id="carta-categorias" aria-label="Categorías de la carta"></nav>
+<div id="carta-productos" aria-live="polite"><p class="carta-cargando">Cargando nuestra carta...</p></div>
+<div id="pedido-panel" class="pedido-panel" hidden aria-live="polite">
+<h3>Tu pedido</h3><div id="pedido-detalle"></div>
+<div class="pedido-total"><span>Total</span><span id="pedido-total">$0</span></div>
+<div class="pedido-acciones"><button type="button" class="btn btn-rojo" id="enviar-whatsapp">Enviar pedido por WhatsApp</button><button type="button" class="btn-limpiar" id="vaciar-pedido">Vaciar pedido</button></div>
+<p class="pedido-ayuda">El pedido se enviará a WhatsApp para que puedas revisarlo y confirmar con el restaurante.</p>
+</div>
+</div></section>
+<section class="promos-sec" id="promos"><div class="wrap"><h2>Promo</h2><div class="promos"><div class="promo"><h3>Combo hamburguesa</h3><p>Hamburguesa con papas y Coca-Cola.</p><span class="valor">$24.900</span></div></div></div></section>
+<section id="como-pedir"><div class="wrap"><h2>Cómo pedir</h2><div class="pasos">
+<div class="paso"><h3>Arma tu pedido</h3><p>Selecciona los productos y las cantidades que quieras.</p></div>
+<div class="paso"><h3>Envíalo por WhatsApp</h3><p>Revisa el resumen y envíanoslo para confirmar disponibilidad, dirección y entrega.</p></div>
+<div class="paso"><h3>Confirma tu pedido</h3><p>Te confirmamos el valor final y el tiempo de entrega.</p></div>
+</div></div></section>
+<section class="contacto" id="contacto"><div class="wrap"><h2>Ven por una</h2><div class="datos">
+<div><h3>Dirección</h3><p>Cl.75#78-76, La granja, Bogotá</p></div><div><h3>Horario</h3><p>Miércoles a domingo, 6:30 p. m. a 11:00 p. m.</p></div><div><h3>Teléfono</h3><p>320 4184369</p></div><div><h3>Redes</h3><p>@thehausepizza en Instagram y TikTok</p></div>
+</div><a class="btn btn-amarillo" href="#carta">Armar mi pedido</a></div></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <p>© 2026 The hause pizza</p>
-    <p>Bogotá, Colombia</p>
-  </div>
-</footer>
-
-
+<footer><div class="wrap"><p>© 2026 The hause pizza</p><p>Bogotá, Colombia</p></div></footer>
 <script type="module">
-import {
-  db,
-  collection,
-  onSnapshot,
-  query,
-  where
-} from "./firebase.js";
+import {db,collection,onSnapshot,query,where} from "./firebase.js";
 
-const categoriasEl = document.querySelector("#carta-categorias");
-const productosEl = document.querySelector("#carta-productos");
-const avisoEl = document.querySelector("#carta-aviso");
+const categoriasEl=document.querySelector("#carta-categorias");
+const productosEl=document.querySelector("#carta-productos");
+const avisoEl=document.querySelector("#carta-aviso");
+const pedidoPanel=document.querySelector("#pedido-panel");
+const pedidoDetalle=document.querySelector("#pedido-detalle");
+const pedidoTotalEl=document.querySelector("#pedido-total");
+const carrito=new Map();
+let categorias=[],productos=[],categoriasListas=false,productosListos=false,errorCarta=false;
 
-let categorias = [];
-let productos = [];
-let categoriasListas = false;
-let productosListos = false;
-let errorCarta = false;
+function escapar(valor){return String(valor??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function dinero(valor){return "$"+Number(valor||0).toLocaleString("es-CO");}
+function productoPuedePedisrse(producto,categoria){return producto.agotado!==true||categoria.pedirAgotado===true;}
 
-function escapar(valor) {
-  return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[caracter]);
-}
-
-function dinero(valor) {
-  return "$" + Number(valor || 0).toLocaleString("es-CO");
-}
-
-function dibujarCarta() {
-  if (!categoriasListas || !productosListos) return;
-
-  if (errorCarta) {
-    categoriasEl.innerHTML = "";
-    avisoEl.hidden = true;
-    productosEl.innerHTML =
-      '<p class="carta-error">No pudimos cargar la carta en este momento. Intenta nuevamente más tarde.</p>';
-    return;
-  }
-
-  const ordenar = (a, b) =>
-    (Number(a.orden) || 0) - (Number(b.orden) || 0);
-
-  categorias.sort(ordenar);
-  productos.sort(ordenar);
-
-  if (!categorias.length) {
-    categoriasEl.innerHTML = "";
-    avisoEl.hidden = true;
-    productosEl.innerHTML =
-      '<p class="categoria-vacia">Estamos actualizando nuestra carta. Vuelve pronto.</p>';
-    return;
-  }
-
-  categoriasEl.innerHTML = categorias.map(categoria => `
-    <a href="#cat-${escapar(categoria.id)}">${escapar(categoria.nombre)}</a>
-  `).join("");
-
-  let hayDemora = false;
-
-  productosEl.innerHTML = categorias.map(categoria => {
-    const lista = productos.filter(producto =>
-      producto.categoria === categoria.id
-    );
-
-    const contenido = lista.length
-      ? `<ul class="lista">
-          ${lista.map(producto => {
-            const agotado = producto.agotado === true;
-            const permitePedido = categoria.pedirAgotado === true;
-            let estado = "";
-
-            if (agotado && permitePedido) {
-              estado = "Se prepara, pero puede tardar un poco más.";
-              hayDemora = true;
-            } else if (agotado) {
-              estado = "Agotado temporalmente";
-            }
-
-            const fotoValida =
-              typeof producto.foto === "string" &&
-              /^(data:image\/|https:\/\/)/i.test(producto.foto);
-
-            const foto = fotoValida
-              ? `<img class="producto-foto"
-                   src="${escapar(producto.foto)}"
-                   alt="${escapar(producto.nombre)}"
-                   loading="lazy">`
-              : "";
-
-            return `
-              <li>
-                <div class="fila">
-                  <strong>${escapar(producto.nombre)}</strong>
-                  <span class="precio">${dinero(producto.precio)}</span>
-                </div>
-                ${producto.descripcion
-                  ? `<p>${escapar(producto.descripcion)}</p>`
-                  : ""}
-                ${foto}
-                ${estado
-                  ? `<span class="producto-estado">${estado}</span>`
-                  : ""}
-              </li>
-            `;
-          }).join("")}
-        </ul>`
-      : '<p class="categoria-vacia">Próximamente tendremos productos aquí.</p>';
-
-    return `
-      <div class="categoria" id="cat-${escapar(categoria.id)}">
-        <h3>${escapar(categoria.nombre)}</h3>
-        ${contenido}
-      </div>
-    `;
+function dibujarPedido(){
+  const lineas=[...carrito.values()];
+  pedidoPanel.hidden=lineas.length===0;
+  if(!lineas.length){pedidoDetalle.innerHTML="";pedidoTotalEl.textContent=dinero(0);return;}
+  let total=0;
+  pedidoDetalle.innerHTML=lineas.map(item=>{
+    const subtotal=item.precio*item.cantidad;total+=subtotal;
+    return `<div class="pedido-linea"><span>${escapar(item.nombre)} × ${item.cantidad}</span><strong>${dinero(subtotal)}</strong></div>`;
   }).join("");
-
-  avisoEl.hidden = !hayDemora;
-  avisoEl.textContent = hayDemora
-    ? "Algunos productos se preparan bajo pedido y pueden tardar un poco más. Consulta por WhatsApp."
-    : "";
+  pedidoTotalEl.textContent=dinero(total);
 }
 
-onSnapshot(
-  query(collection(db, "categorias"), where("activa", "==", true)),
-  snapshot => {
-    categorias = snapshot.docs.map(documento => ({
-      ...documento.data(),
-      id: documento.id
-    }));
-    categoriasListas = true;
-    dibujarCarta();
-  },
-  error => {
-    console.error("Error cargando categorías:", error);
-    errorCarta = true;
-    categoriasListas = true;
-    productosListos = true;
-    dibujarCarta();
-  }
-);
+function cambiarCantidad(id,cambio){
+  const producto=productos.find(p=>p.id===id);
+  const categoria= categorias.find(c=>c.id===producto?.categoria);
+  if(!producto||!categoria||!productoPuedePedisrse(producto,categoria))return;
+  const actual=carrito.get(id);
+  const nueva=(actual?.cantidad||0)+cambio;
+  if(nueva<=0){carrito.delete(id);}
+  else{carrito.set(id,{id,nombre:producto.nombre,precio:Number(producto.precio)||0,cantidad:nueva,demora:producto.agotado===true});}
+  dibujarCarta();
+  dibujarPedido();
+}
 
-onSnapshot(
-  query(collection(db, "productos"), where("activo", "==", true)),
-  snapshot => {
-    productos = snapshot.docs.map(documento => ({
-      ...documento.data(),
-      id: documento.id
-    }));
-    productosListos = true;
-    dibujarCarta();
-  },
-  error => {
-    console.error("Error cargando productos:", error);
-    errorCarta = true;
-    categoriasListas = true;
-    productosListos = true;
-    dibujarCarta();
-  }
-);
+function dibujarCarta(){
+  if(!categoriasListas||!productosListos)return;
+  if(errorCarta){categoriasEl.innerHTML="";avisoEl.hidden=true;productosEl.innerHTML='<p class="carta-error">No pudimos cargar la carta en este momento. Intenta nuevamente más tarde.</p>';return;}
+  const ordenar=(a,b)=>(Number(a.orden)||0)-(Number(b.orden)||0);
+  categorias.sort(ordenar);productos.sort(ordenar);
+  const categoriasIds=new Set(categorias.map(c=>c.id));
+  const productosIds=new Set(productos.filter(p=>categoriasIds.has(p.categoria)).map(p=>p.id));
+  for(const id of [...carrito.keys()])if(!productosIds.has(id))carrito.delete(id);
+
+  if(!categorias.length){categoriasEl.innerHTML="";avisoEl.hidden=true;productosEl.innerHTML='<p class="categoria-vacia">Estamos actualizando nuestra carta. Vuelve pronto.</p>';dibujarPedido();return;}
+  categoriasEl.innerHTML=categorias.map(c=>`<a href="#cat-${escapar(c.id)}">${escapar(c.nombre)}</a>`).join("");
+  let hayDemora=false;
+  productosEl.innerHTML=categorias.map(categoria=>{
+    const lista=productos.filter(p=>p.categoria===categoria.id);
+    const contenido=lista.length?`<ul class="lista">${lista.map(producto=>{
+      const agotado=producto.agotado===true;
+      const permitePedido=categoria.pedirAgotado===true;
+      const puedePedir=productoPuedePedisrse(producto,categoria);
+      const cantidad=carrito.get(producto.id)?.cantidad||0;
+      let estado="";
+      if(agotado&&permitePedido){estado="Se prepara, pero puede tardar un poco más.";hayDemora=true;}
+      else if(agotado){estado="Agotado temporalmente";}
+      const fotoValida=typeof producto.foto==="string"&&/^(data:image\/|https:\/\/)/i.test(producto.foto);
+      const foto=fotoValida?`<img class="producto-foto" src="${escapar(producto.foto)}" alt="${escapar(producto.nombre)}" loading="lazy">`:"";
+      const controles=puedePedir
+        ?`<div class="controles-cantidad"><button class="cantidad-btn" type="button" data-accion="menos" data-id="${escapar(producto.id)}" aria-label="Quitar uno de ${escapar(producto.nombre)}">−</button><span class="cantidad-numero">${cantidad}</span><button class="cantidad-btn" type="button" data-accion="mas" data-id="${escapar(producto.id)}" aria-label="Agregar uno de ${escapar(producto.nombre)}">+</button><button class="agregar-btn" type="button" data-accion="agregar" data-id="${escapar(producto.id)}">Agregar</button></div>`
+        :`<div class="controles-cantidad"><button class="agregar-btn" type="button" disabled>Agotado</button></div>`;
+      return `<li><div class="fila"><strong>${escapar(producto.nombre)}</strong><span class="precio">${dinero(producto.precio)}</span></div>${producto.descripcion?`<p>${escapar(producto.descripcion)}</p>`:""}${foto}${estado?`<span class="producto-estado">${estado}</span>`:""}${controles}</li>`;
+    }).join("")}</ul>`:'<p class="categoria-vacia">Próximamente tendremos productos aquí.</p>';
+    return `<div class="categoria" id="cat-${escapar(categoria.id)}"><h3>${escapar(categoria.nombre)}</h3>${contenido}</div>`;
+  }).join("");
+  avisoEl.hidden=!hayDemora;
+  avisoEl.textContent=hayDemora?"Algunos productos se preparan bajo pedido y pueden tardar un poco más. Consulta por WhatsApp.":"";
+  dibujarPedido();
+}
+
+productosEl.addEventListener("click",evento=>{
+  const boton=evento.target.closest("button[data-accion]");
+  if(!boton)return;
+  const id=boton.dataset.id;
+  if(boton.dataset.accion==="menos")cambiarCantidad(id,-1);
+  else if(boton.dataset.accion==="mas"||boton.dataset.accion==="agregar")cambiarCantidad(id,1);
+});
+
+document.querySelector("#vaciar-pedido").addEventListener("click",()=>{
+  carrito.clear();dibujarCarta();dibujarPedido();
+});
+
+document.querySelector("#enviar-whatsapp").addEventListener("click",()=>{
+  const lineas=[...carrito.values()];
+  if(!lineas.length)return;
+  const total=lineas.reduce((suma,item)=>suma+item.precio*item.cantidad,0);
+  const mensaje=[
+    "¡Hola, The Hause Pizza! Quiero hacer este pedido:",
+    "",
+    ...lineas.map(item=>`${item.cantidad} × ${item.nombre} — ${dinero(item.precio*item.cantidad)}${item.demora?" (puede tardar un poco más)":""}`),
+    "",
+    `TOTAL: ${dinero(total)}`,
+    "",
+    "Por favor, confirmen disponibilidad, domicilio y tiempo de entrega."
+  ].join("\\n");
+  window.open("https://wa.me/573204184369?text="+encodeURIComponent(mensaje),"_blank","noopener");
+});
+
+onSnapshot(query(collection(db,"categorias"),where("activa","==",true)),snapshot=>{
+  categorias=snapshot.docs.map(doc=>({...doc.data(),id:doc.id}));
+  categoriasListas=true;dibujarCarta();
+},error=>{
+  console.error("Error cargando categorías:",error);errorCarta=true;categoriasListas=true;productosListos=true;dibujarCarta();
+});
+onSnapshot(query(collection(db,"productos"),where("activo","==",true)),snapshot=>{
+  productos=snapshot.docs.map(doc=>({...doc.data(),id:doc.id}));
+  productosListos=true;dibujarCarta();
+},error=>{
+  console.error("Error cargando productos:",error);errorCarta=true;categoriasListas=true;productosListos=true;dibujarCarta();
+});
 </script>
-
 </body>
 </html>
