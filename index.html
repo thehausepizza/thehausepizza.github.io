@@ -258,4 +258,148 @@ onSnapshot(query(collection(db,"productos"),where("activo","==",true)),snapshot=
 });
 </script>
 </body>
+</html> cy="94" r="5"/><circle cx="184" cy="102" r="5"/><circle cx="144" cy="154" r="5"/></g>
+<g stroke="#F0A81A" stroke-width="4" stroke-linecap="round"><line x1="150" y1="42" x2="150" y2="258"/><line x1="42" y1="150" x2="258" y2="150"/><line x1="74" y1="74" x2="226" y2="226"/><line x1="226" y1="74" x2="74" y2="226"/></g></svg></div></div></div>
+<div class="franja"></div>
+<section id="carta"><div class="wrap">
+<h2>La carta</h2><p class="intro">Elige tus productos, ajusta las cantidades y envía tu pedido por WhatsApp.</p>
+<div id="carta-aviso" class="carta-aviso" hidden role="status" aria-live="polite"></div>
+<nav class="chips" id="carta-categorias" aria-label="Categorías de la carta"></nav>
+<div id="carta-productos" aria-live="polite"><p class="carta-cargando">Cargando nuestra carta...</p></div>
+<div id="pedido-panel" class="pedido-panel" hidden aria-live="polite">
+<h3>Tu pedido</h3><div id="pedido-detalle"></div>
+<div class="pedido-total"><span>Total</span><span id="pedido-total">$0</span></div>
+<div class="pedido-acciones"><button type="button" class="btn btn-rojo" id="enviar-whatsapp">Enviar pedido por WhatsApp</button><button type="button" class="btn-limpiar" id="vaciar-pedido">Vaciar pedido</button></div>
+<p class="pedido-ayuda">El pedido se enviará a WhatsApp para que puedas revisarlo y confirmar con el restaurante.</p>
+</div>
+</div></section>
+<section class="promos-sec" id="promos"><div class="wrap"><h2>Promo</h2><div class="promos"><div class="promo"><h3>Combo hamburguesa</h3><p>Hamburguesa con papas y Coca-Cola.</p><span class="valor">$24.900</span></div></div></div></section>
+<section id="como-pedir"><div class="wrap"><h2>Cómo pedir</h2><div class="pasos">
+<div class="paso"><h3>Arma tu pedido</h3><p>Selecciona los productos y las cantidades que quieras.</p></div>
+<div class="paso"><h3>Envíalo por WhatsApp</h3><p>Revisa el resumen y envíanoslo para confirmar disponibilidad, dirección y entrega.</p></div>
+<div class="paso"><h3>Confirma tu pedido</h3><p>Te confirmamos el valor final y el tiempo de entrega.</p></div>
+</div></div></section>
+<section class="contacto" id="contacto"><div class="wrap"><h2>Ven por una</h2><div class="datos">
+<div><h3>Dirección</h3><p>Cl.75#78-76, La granja, Bogotá</p></div><div><h3>Horario</h3><p>Miércoles a domingo, 6:30 p. m. a 11:00 p. m.</p></div><div><h3>Teléfono</h3><p>320 4184369</p></div><div><h3>Redes</h3><p>@thehausepizza en Instagram y TikTok</p></div>
+</div><a class="btn btn-amarillo" href="#carta">Armar mi pedido</a></div></section>
+</main>
+<footer><div class="wrap"><p>© 2026 The hause pizza</p><p>Bogotá, Colombia</p></div></footer>
+<script type="module">
+import {db,collection,onSnapshot,query,where} from "./firebase.js";
+
+const categoriasEl=document.querySelector("#carta-categorias");
+const productosEl=document.querySelector("#carta-productos");
+const avisoEl=document.querySelector("#carta-aviso");
+const pedidoPanel=document.querySelector("#pedido-panel");
+const pedidoDetalle=document.querySelector("#pedido-detalle");
+const pedidoTotalEl=document.querySelector("#pedido-total");
+const carrito=new Map();
+let categorias=[],productos=[],categoriasListas=false,productosListos=false,errorCarta=false;
+
+function escapar(valor){return String(valor??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function dinero(valor){return "$"+Number(valor||0).toLocaleString("es-CO");}
+function productoPuedePedisrse(producto,categoria){return producto.agotado!==true||categoria.pedirAgotado===true;}
+
+function dibujarPedido(){
+  const lineas=[...carrito.values()];
+  pedidoPanel.hidden=lineas.length===0;
+  if(!lineas.length){pedidoDetalle.innerHTML="";pedidoTotalEl.textContent=dinero(0);return;}
+  let total=0;
+  pedidoDetalle.innerHTML=lineas.map(item=>{
+    const subtotal=item.precio*item.cantidad;total+=subtotal;
+    return `<div class="pedido-linea"><span>${escapar(item.nombre)} × ${item.cantidad}</span><strong>${dinero(subtotal)}</strong></div>`;
+  }).join("");
+  pedidoTotalEl.textContent=dinero(total);
+}
+
+function cambiarCantidad(id,cambio){
+  const producto=productos.find(p=>p.id===id);
+  const categoria= categorias.find(c=>c.id===producto?.categoria);
+  if(!producto||!categoria||!productoPuedePedisrse(producto,categoria))return;
+  const actual=carrito.get(id);
+  const nueva=(actual?.cantidad||0)+cambio;
+  if(nueva<=0){carrito.delete(id);}
+  else{carrito.set(id,{id,nombre:producto.nombre,precio:Number(producto.precio)||0,cantidad:nueva,demora:producto.agotado===true});}
+  dibujarCarta();
+  dibujarPedido();
+}
+
+function dibujarCarta(){
+  if(!categoriasListas||!productosListos)return;
+  if(errorCarta){categoriasEl.innerHTML="";avisoEl.hidden=true;productosEl.innerHTML='<p class="carta-error">No pudimos cargar la carta en este momento. Intenta nuevamente más tarde.</p>';return;}
+  const ordenar=(a,b)=>(Number(a.orden)||0)-(Number(b.orden)||0);
+  categorias.sort(ordenar);productos.sort(ordenar);
+  const categoriasIds=new Set(categorias.map(c=>c.id));
+  const productosIds=new Set(productos.filter(p=>categoriasIds.has(p.categoria)).map(p=>p.id));
+  for(const id of [...carrito.keys()])if(!productosIds.has(id))carrito.delete(id);
+
+  if(!categorias.length){categoriasEl.innerHTML="";avisoEl.hidden=true;productosEl.innerHTML='<p class="categoria-vacia">Estamos actualizando nuestra carta. Vuelve pronto.</p>';dibujarPedido();return;}
+  categoriasEl.innerHTML=categorias.map(c=>`<a href="#cat-${escapar(c.id)}">${escapar(c.nombre)}</a>`).join("");
+  let hayDemora=false;
+  productosEl.innerHTML=categorias.map(categoria=>{
+    const lista=productos.filter(p=>p.categoria===categoria.id);
+    const contenido=lista.length?`<ul class="lista">${lista.map(producto=>{
+      const agotado=producto.agotado===true;
+      const permitePedido=categoria.pedirAgotado===true;
+      const puedePedir=productoPuedePedisrse(producto,categoria);
+      const cantidad=carrito.get(producto.id)?.cantidad||0;
+      let estado="";
+      if(agotado&&permitePedido){estado="Se prepara, pero puede tardar un poco más.";hayDemora=true;}
+      else if(agotado){estado="Agotado temporalmente";}
+      const fotoValida=typeof producto.foto==="string"&&/^(data:image\/|https:\/\/)/i.test(producto.foto);
+      const foto=fotoValida?`<img class="producto-foto" src="${escapar(producto.foto)}" alt="${escapar(producto.nombre)}" loading="lazy">`:"";
+      const controles=puedePedir
+        ?`<div class="controles-cantidad"><button class="cantidad-btn" type="button" data-accion="menos" data-id="${escapar(producto.id)}" aria-label="Quitar uno de ${escapar(producto.nombre)}">−</button><span class="cantidad-numero">${cantidad}</span><button class="cantidad-btn" type="button" data-accion="mas" data-id="${escapar(producto.id)}" aria-label="Agregar uno de ${escapar(producto.nombre)}">+</button><button class="agregar-btn" type="button" data-accion="agregar" data-id="${escapar(producto.id)}">Agregar</button></div>`
+        :`<div class="controles-cantidad"><button class="agregar-btn" type="button" disabled>Agotado</button></div>`;
+      return `<li><div class="fila"><strong>${escapar(producto.nombre)}</strong><span class="precio">${dinero(producto.precio)}</span></div>${producto.descripcion?`<p>${escapar(producto.descripcion)}</p>`:""}${foto}${estado?`<span class="producto-estado">${estado}</span>`:""}${controles}</li>`;
+    }).join("")}</ul>`:'<p class="categoria-vacia">Próximamente tendremos productos aquí.</p>';
+    return `<div class="categoria" id="cat-${escapar(categoria.id)}"><h3>${escapar(categoria.nombre)}</h3>${contenido}</div>`;
+  }).join("");
+  avisoEl.hidden=!hayDemora;
+  avisoEl.textContent=hayDemora?"Algunos productos se preparan bajo pedido y pueden tardar un poco más. Consulta por WhatsApp.":"";
+  dibujarPedido();
+}
+
+productosEl.addEventListener("click",evento=>{
+  const boton=evento.target.closest("button[data-accion]");
+  if(!boton)return;
+  const id=boton.dataset.id;
+  if(boton.dataset.accion==="menos")cambiarCantidad(id,-1);
+  else if(boton.dataset.accion==="mas"||boton.dataset.accion==="agregar")cambiarCantidad(id,1);
+});
+
+document.querySelector("#vaciar-pedido").addEventListener("click",()=>{
+  carrito.clear();dibujarCarta();dibujarPedido();
+});
+
+document.querySelector("#enviar-whatsapp").addEventListener("click",()=>{
+  const lineas=[...carrito.values()];
+  if(!lineas.length)return;
+  const total=lineas.reduce((suma,item)=>suma+item.precio*item.cantidad,0);
+  const mensaje=[
+    "¡Hola, The Hause Pizza! Quiero hacer este pedido:",
+    "",
+    ...lineas.map(item=>`${item.cantidad} × ${item.nombre} — ${dinero(item.precio*item.cantidad)}${item.demora?" (puede tardar un poco más)":""}`),
+    "",
+    `TOTAL: ${dinero(total)}`,
+    "",
+    "Por favor, confirmen disponibilidad, domicilio y tiempo de entrega."
+  ].join("\\n");
+  window.open("https://wa.me/573204184369?text="+encodeURIComponent(mensaje),"_blank","noopener");
+});
+
+onSnapshot(query(collection(db,"categorias"),where("activa","==",true)),snapshot=>{
+  categorias=snapshot.docs.map(doc=>({...doc.data(),id:doc.id}));
+  categoriasListas=true;dibujarCarta();
+},error=>{
+  console.error("Error cargando categorías:",error);errorCarta=true;categoriasListas=true;productosListos=true;dibujarCarta();
+});
+onSnapshot(query(collection(db,"productos"),where("activo","==",true)),snapshot=>{
+  productos=snapshot.docs.map(doc=>({...doc.data(),id:doc.id}));
+  productosListos=true;dibujarCarta();
+},error=>{
+  console.error("Error cargando productos:",error);errorCarta=true;categoriasListas=true;productosListos=true;dibujarCarta();
+});
+</script>
+</body>
 </html>
