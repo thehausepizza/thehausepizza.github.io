@@ -139,7 +139,7 @@ footer p{margin:0}
   .pizza-wrap{order:-1}
   .pizza{width:min(70%,280px)}
   .lista{grid-template-columns:1fr}
-  nav{display:none}
+  .top nav{display:none}
   section{padding:56px 0}
 }
 @media (prefers-reduced-motion:reduce){
@@ -147,6 +147,40 @@ footer p{margin:0}
   .pizza{animation:none}
   .btn{transition:none}
 }
+
+/* Carta conectada a Firebase */
+.carta-aviso{
+  margin:24px 0 8px;
+  padding:15px 18px;
+  border-left:6px solid var(--yellow);
+  border-radius:12px;
+  background:var(--yellow-soft);
+  color:var(--red-dark);
+  font-weight:700;
+}
+.carta-cargando,.carta-error,.categoria-vacia{
+  color:var(--muted);
+  padding:18px 0;
+}
+.producto-foto{
+  display:block;
+  width:min(100%,180px);
+  height:125px;
+  margin-top:12px;
+  border-radius:12px;
+  object-fit:cover;
+}
+.producto-estado{
+  display:inline-block;
+  margin-top:10px;
+  padding:5px 11px;
+  border-radius:999px;
+  background:var(--yellow-soft);
+  color:var(--red-dark);
+  font-size:.88rem;
+  font-weight:700;
+}
+
 </style>
 </head>
 <body>
@@ -216,49 +250,10 @@ footer p{margin:0}
       <h2>La carta</h2>
       <p class="intro">Todo se prepara cuando haces el pedido. Escoge tu favorito.</p>
 
-      <nav class="chips" aria-label="Categorías de la carta">
-        <a href="#hamburguesas">Hamburguesas</a>
-        <a href="#perros">Perros</a>
-        <a href="#pizza">Pizza</a>
-        <a href="#lasana">Lasaña</a>
-      </nav>
-
-      <div class="categoria" id="hamburguesas">
-        <h3>Hamburguesas</h3>
-        <ul class="lista">
-          <li><div class="fila"><strong>Clásica</strong><span class="precio">$18.900</span></div><p>Carne de res, queso, lechuga, tomate y salsa de la casa.</p></li>
-          <li><div class="fila"><strong>Criolla</strong><span class="precio">$20.900</span></div><p>Carne de res, queso, tocineta, huevo frito y salsa de piña.</p></li>
-          <li><div class="fila"><strong>Doble carne</strong><span class="precio">$24.500</span></div><p>Dos carnes, doble queso y cebolla caramelizada.</p></li>
-          <li><div class="fila"><strong>De pollo crocante</strong><span class="precio">$19.500</span></div><p>Pechuga apanada, queso, lechuga y mayonesa de ajo.</p></li>
-        </ul>
-      </div>
-
-      <div class="categoria" id="perros">
-        <h3>Perros</h3>
-        <ul class="lista">
-          <li><div class="fila"><strong>Perro sencillo</strong><span class="precio">$12.900</span></div><p>Salchicha, queso, papa criolla triturada y salsas.</p></li>
-          <li><div class="fila"><strong>Perro especial</strong><span class="precio">$15.900</span></div><p>Salchicha, queso fundido, tocineta y salsa rosada.</p></li>
-          <li><div class="fila"><strong>Perro ranchero</strong><span class="precio">$17.500</span></div><p>Salchicha, maíz tierno, pollo desmechado y queso.</p></li>
-        </ul>
-      </div>
-
-      <div class="categoria" id="pizza">
-        <h3>Pizza</h3>
-        <ul class="lista">
-          <li><div class="fila"><strong>Margarita personal</strong><span class="precio">$16.900</span></div><p>Salsa de tomate, mozzarella y albahaca.</p></li>
-          <li><div class="fila"><strong>Pepperoni mediana</strong><span class="precio">$32.900</span></div><p>Mozzarella y pepperoni sobre salsa de tomate.</p></li>
-          <li><div class="fila"><strong>Hawaiana mediana</strong><span class="precio">$34.900</span></div><p>Jamón, piña y mozzarella.</p></li>
-          <li><div class="fila"><strong>Mixta familiar</strong><span class="precio">$54.900</span></div><p>Jamón, pollo, champiñones y pepperoni. Para compartir.</p></li>
-        </ul>
-      </div>
-
-      <div class="categoria" id="lasana">
-        <h3>Lasaña</h3>
-        <ul class="lista">
-          <li><div class="fila"><strong>Lasaña de carne</strong><span class="precio">$19.900</span></div><p>Carne molida, salsa boloñesa, bechamel y queso gratinado.</p></li>
-          <li><div class="fila"><strong>Lasaña de pollo</strong><span class="precio">$19.900</span></div><p>Pollo con champiñones, bechamel y queso gratinado.</p></li>
-          <li><div class="fila"><strong>Lasaña mixta</strong><span class="precio">$21.900</span></div><p>Carne y pollo con doble capa de queso.</p></li>
-        </ul>
+      <div id="carta-aviso" class="carta-aviso" hidden role="status" aria-live="polite"></div>
+      <nav class="chips" id="carta-categorias" aria-label="Categorías de la carta"></nav>
+      <div id="carta-productos" aria-live="polite">
+        <p class="carta-cargando">Cargando nuestra carta...</p>
       </div>
     </div>
   </section>
@@ -307,6 +302,173 @@ footer p{margin:0}
     <p>Bogotá, Colombia</p>
   </div>
 </footer>
+
+
+<script type="module">
+import {
+  db,
+  collection,
+  onSnapshot,
+  query,
+  where
+} from "./firebase.js";
+
+const categoriasEl = document.querySelector("#carta-categorias");
+const productosEl = document.querySelector("#carta-productos");
+const avisoEl = document.querySelector("#carta-aviso");
+
+let categorias = [];
+let productos = [];
+let categoriasListas = false;
+let productosListos = false;
+let errorCarta = false;
+
+function escapar(valor) {
+  return String(valor ?? "").replace(/[&<>"']/g, caracter => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[caracter]);
+}
+
+function dinero(valor) {
+  return "$" + Number(valor || 0).toLocaleString("es-CO");
+}
+
+function dibujarCarta() {
+  if (!categoriasListas || !productosListos) return;
+
+  if (errorCarta) {
+    categoriasEl.innerHTML = "";
+    avisoEl.hidden = true;
+    productosEl.innerHTML =
+      '<p class="carta-error">No pudimos cargar la carta en este momento. Intenta nuevamente más tarde.</p>';
+    return;
+  }
+
+  const ordenar = (a, b) =>
+    (Number(a.orden) || 0) - (Number(b.orden) || 0);
+
+  categorias.sort(ordenar);
+  productos.sort(ordenar);
+
+  if (!categorias.length) {
+    categoriasEl.innerHTML = "";
+    avisoEl.hidden = true;
+    productosEl.innerHTML =
+      '<p class="categoria-vacia">Estamos actualizando nuestra carta. Vuelve pronto.</p>';
+    return;
+  }
+
+  categoriasEl.innerHTML = categorias.map(categoria => `
+    <a href="#cat-${escapar(categoria.id)}">${escapar(categoria.nombre)}</a>
+  `).join("");
+
+  let hayDemora = false;
+
+  productosEl.innerHTML = categorias.map(categoria => {
+    const lista = productos.filter(producto =>
+      producto.categoria === categoria.id
+    );
+
+    const contenido = lista.length
+      ? `<ul class="lista">
+          ${lista.map(producto => {
+            const agotado = producto.agotado === true;
+            const permitePedido = categoria.pedirAgotado === true;
+            let estado = "";
+
+            if (agotado && permitePedido) {
+              estado = "Se prepara, pero puede tardar un poco más.";
+              hayDemora = true;
+            } else if (agotado) {
+              estado = "Agotado temporalmente";
+            }
+
+            const fotoValida =
+              typeof producto.foto === "string" &&
+              /^(data:image\/|https:\/\/)/i.test(producto.foto);
+
+            const foto = fotoValida
+              ? `<img class="producto-foto"
+                   src="${escapar(producto.foto)}"
+                   alt="${escapar(producto.nombre)}"
+                   loading="lazy">`
+              : "";
+
+            return `
+              <li>
+                <div class="fila">
+                  <strong>${escapar(producto.nombre)}</strong>
+                  <span class="precio">${dinero(producto.precio)}</span>
+                </div>
+                ${producto.descripcion
+                  ? `<p>${escapar(producto.descripcion)}</p>`
+                  : ""}
+                ${foto}
+                ${estado
+                  ? `<span class="producto-estado">${estado}</span>`
+                  : ""}
+              </li>
+            `;
+          }).join("")}
+        </ul>`
+      : '<p class="categoria-vacia">Próximamente tendremos productos aquí.</p>';
+
+    return `
+      <div class="categoria" id="cat-${escapar(categoria.id)}">
+        <h3>${escapar(categoria.nombre)}</h3>
+        ${contenido}
+      </div>
+    `;
+  }).join("");
+
+  avisoEl.hidden = !hayDemora;
+  avisoEl.textContent = hayDemora
+    ? "Algunos productos se preparan bajo pedido y pueden tardar un poco más. Consulta por WhatsApp."
+    : "";
+}
+
+onSnapshot(
+  query(collection(db, "categorias"), where("activa", "==", true)),
+  snapshot => {
+    categorias = snapshot.docs.map(documento => ({
+      ...documento.data(),
+      id: documento.id
+    }));
+    categoriasListas = true;
+    dibujarCarta();
+  },
+  error => {
+    console.error("Error cargando categorías:", error);
+    errorCarta = true;
+    categoriasListas = true;
+    productosListos = true;
+    dibujarCarta();
+  }
+);
+
+onSnapshot(
+  query(collection(db, "productos"), where("activo", "==", true)),
+  snapshot => {
+    productos = snapshot.docs.map(documento => ({
+      ...documento.data(),
+      id: documento.id
+    }));
+    productosListos = true;
+    dibujarCarta();
+  },
+  error => {
+    console.error("Error cargando productos:", error);
+    errorCarta = true;
+    categoriasListas = true;
+    productosListos = true;
+    dibujarCarta();
+  }
+);
+</script>
 
 </body>
 </html>
